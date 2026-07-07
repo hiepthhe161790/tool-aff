@@ -1,0 +1,25 @@
+services:
+  mongo:
+    image: mongo:7
+    container_name: productpulse-mongo
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+    environment:
+      - MONGO_INITDB_DATABASE=productpulse
+
+  redis:
+    image: redis:7-alpine
+    container_name: productpulse-redis
+    restart: unless-stopped
+    ports:
+      - "6380:6379"
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redis_data:/data
+
+volumes:
+  mongo_data:
+  redis_data:

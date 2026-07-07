@@ -1,0 +1,52 @@
+{
+  "source": "shopee",
+  "query": "may massage dau goi",
+  "collected_at": "2026-07-04T06:00:00.000Z",
+  "items": [
+    {
+      "itemid": "1001",
+      "shopid": "501",
+      "name": "May massage dau goi mini",
+      "price": 189000,
+      "rating_star": 4.7,
+      "cmt_count": 265,
+      "sold": 740,
+      "historical_sold": 2200,
+      "liked_count": 1050,
+      "shop_name": "Khoe Moi Ngay",
+      "shop_location": "Ha Noi",
+      "image": "https://example.com/image-1001.jpg",
+      "url": "https://example.com/product/1001"
+    },
+    {
+      "itemid": "1002",
+      "shopid": "502",
+      "name": "May hut bui mini cam tay",
+      "price": 259000,
+      "rating_star": 4.6,
+      "cmt_count": 1240,
+      "sold": 9350,
+      "historical_sold": 45000,
+      "liked_count": 9400,
+      "shop_name": "Gia Dung Pro",
+      "shop_location": "TP. Ho Chi Minh",
+      "image": "https://example.com/image-1002.jpg",
+      "url": "https://example.com/product/1002"
+    },
+    {
+      "itemid": "1003",
+      "shopid": "503",
+      "name": "May lam sach kinh mat sieu am",
+      "price": 329000,
+      "rating_star": 4.8,
+      "cmt_count": 52,
+      "sold": 145,
+      "historical_sold": 300,
+      "liked_count": 160,
+      "shop_name": "Optic Tools",
+      "shop_location": "Ha Noi",
+      "image": "https://example.com/image-1003.jpg",
+      "url": "https://example.com/product/1003"
+    }
+  ]
+}

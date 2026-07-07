@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ProductPulse Scraper</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      width: 320px;
+      min-height: 200px;
+      background: #090d16;
+      color: #f3f4f6;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 13px;
+    }
+
+    .header {
+      background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .header .logo {
+      width: 28px;
+      height: 28px;
+      background: rgba(255,255,255,0.25);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 14px;
+    }
+
+    .header h1 { font-size: 14px; font-weight: 800; }
+    .header p  { font-size: 10px; opacity: 0.8; }
+
+    .body { padding: 14px 16px; space-y: 12px; }
+
+    .status-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+
+    .status-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+
+    .status-label { color: #9ca3af; font-size: 11px; }
+
+    .badge {
+      padding: 3px 10px;
+      border-radius: 99px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .badge-orange  { background: rgba(249,115,22,0.15); color: #f97316; border: 1px solid rgba(249,115,22,0.25); }
+    .badge-green   { background: rgba(34,197,94,0.15);  color: #22c55e; border: 1px solid rgba(34,197,94,0.25); }
+    .badge-gray    { background: rgba(156,163,175,0.1); color: #9ca3af; border: 1px solid rgba(156,163,175,0.15); }
+
+    .counter {
+      font-size: 28px;
+      font-weight: 900;
+      color: #fff;
+      text-align: center;
+      line-height: 1;
+      margin: 6px 0 2px;
+    }
+
+    .counter-label { font-size: 11px; color: #9ca3af; text-align: center; }
+
+    .keyword-display {
+      margin-top: 6px;
+      padding: 6px 10px;
+      background: rgba(255,255,255,0.04);
+      border-radius: 6px;
+      font-size: 11px;
+      color: #d1d5db;
+      word-break: break-all;
+    }
+
+    .divider { height: 1px; background: rgba(255,255,255,0.05); margin: 10px 0; }
+
+    .btn {
+      display: block;
+      width: 100%;
+      padding: 10px;
+      border: none;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+      margin-bottom: 8px;
+    }
+
+    .btn:last-child { margin-bottom: 0; }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #f97316, #ea580c);
+      color: white;
+      box-shadow: 0 4px 12px rgba(249,115,22,0.25);
+    }
+
+    .btn-primary:hover { opacity: 0.9; transform: translateY(-1px); }
+
+    .btn-secondary {
+      background: rgba(255,255,255,0.06);
+      color: #d1d5db;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .btn-secondary:hover { background: rgba(255,255,255,0.1); }
+
+    .btn-danger {
+      background: rgba(239,68,68,0.1);
+      color: #f87171;
+      border: 1px solid rgba(239,68,68,0.15);
+    }
+
+    .btn-danger:hover { background: rgba(239,68,68,0.18); }
+
+    .btn:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+
+    .hint {
+      margin-top: 10px;
+      padding: 9px 11px;
+      background: rgba(249,115,22,0.06);
+      border: 1px solid rgba(249,115,22,0.12);
+      border-radius: 8px;
+      font-size: 11px;
+      color: #fdba74;
+      line-height: 1.5;
+    }
+
+    .info-message {
+      padding: 8px 11px;
+      background: rgba(34,197,94,0.06);
+      border: 1px solid rgba(34,197,94,0.12);
+      border-radius: 8px;
+      font-size: 11px;
+      color: #86efac;
+      margin-bottom: 8px;
+      display: none;
+    }
+
+    .error-message {
+      padding: 8px 11px;
+      background: rgba(239,68,68,0.06);
+      border: 1px solid rgba(239,68,68,0.12);
+      border-radius: 8px;
+      font-size: 11px;
+      color: #fca5a5;
+      margin-bottom: 8px;
+      display: none;
+    }
+
+    .warning {
+      padding: 9px 11px;
+      background: rgba(234,179,8,0.06);
+      border: 1px solid rgba(234,179,8,0.12);
+      border-radius: 8px;
+      font-size: 11px;
+      color: #fde047;
+      line-height: 1.5;
+    }
+
+    #not-shopee { display: none; padding: 14px 16px; }
+    #shopee-content { display: none; padding: 14px 16px; }
+    #loading { display: none; padding: 14px 16px; text-align: center; color: #9ca3af; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="logo">P</div>
+    <div>
+      <h1>ProductPulse Scraper</h1>
+      <p>Công cụ thu thập dữ liệu Shopee</p>
+    </div>
+  </div>
+
+  <!-- Loading state -->
+  <div id="loading">⏳ Đang kiểm tra trang...</div>
+
+  <!-- Not Shopee page -->
+  <div id="not-shopee">
+    <div class="warning">
+      ⚠️ Hãy mở trang tìm kiếm Shopee:<br>
+      <code style="font-size:10px; color: #fbbf24;">shopee.vn/search?keyword=...</code><br><br>
+      Sau đó cuộn trang để tải sản phẩm rồi quay lại đây.
+    </div>
+  </div>
+
+  <!-- Main Shopee scraping UI -->
+  <div id="shopee-content">
+    <!-- Success/Error messages -->
+    <div id="info-msg" class="info-message"></div>
+    <div id="error-msg" class="error-message"></div>
+
+    <!-- Status card -->
+    <div class="status-card">
+      <div class="status-row">
+        <span class="status-label">Trạng thái</span>
+        <span id="status-badge" class="badge badge-gray">Chờ dữ liệu...</span>
+      </div>
+
+      <div class="counter" id="product-count">0</div>
+      <div class="counter-label">sản phẩm đã intercepted</div>
+
+      <div id="keyword-box" class="keyword-display" style="display:none">
+        🔍 <span id="keyword-display">—</span>
+      </div>
+    </div>
+
+    <!-- Category selector -->
+    <div style="margin-bottom: 10px;">
+      <label style="font-size: 11px; color: #9ca3af; display: block; margin-bottom: 4px; font-weight: 600;">Danh mục sản phẩm</label>
+      <select id="category-select" style="width: 100%; padding: 8px 10px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; color: #f3f4f6; font-size: 12px;">
+        <option value="general">Chung (General)</option>
+        <option value="health">Sức khỏe & Sắc đẹp</option>
+        <option value="household">Đồ gia dụng</option>
+        <option value="electronics">Điện tử & Phụ kiện</option>
+        <option value="fashion">Thời trang</option>
+      </select>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- Action buttons -->
+    <button class="btn btn-secondary" id="btn-dom-scrape">📋 Thu thập từ DOM (Fallback)</button>
+    <button class="btn btn-primary" id="btn-export" disabled>⬇️ Tải xuống JSON</button>
+    <button class="btn btn-danger" id="btn-clear">🗑️ Xóa dữ liệu đã tích lũy</button>
+
+    <div class="hint">
+      💡 <strong>Cách dùng tốt nhất:</strong><br>
+      1. Mở <code>shopee.vn/search?keyword=...</code><br>
+      2. Cuộn xuống để tải thêm sản phẩm (hoặc bấm nút load more)<br>
+      3. Quay lại popup → số sản phẩm sẽ tăng tự động<br>
+      4. Bấm <strong>Tải xuống JSON</strong> → kéo thả vào Dashboard
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,81 @@
+[
+  {
+    "inputs": {
+      "name": "May massage dau goi mini",
+      "price": 189000,
+      "rating": 4.7,
+      "soldToday": 980,
+      "sold7DaysAgo": 500,
+      "reviewToday": 330,
+      "review7DaysAgo": 200,
+      "historicalSold": 2200,
+      "numberOfSimilarProducts": 35,
+      "contentScore": 0.85,
+      "firstSeenDaysAgo": 7
+    },
+    "expected": {
+      "minScore": 7.0,
+      "labels": ["early_trend"],
+      "hasGrowthReason": true
+    }
+  },
+  {
+    "inputs": {
+      "name": "May hut bui mini cam tay",
+      "price": 259000,
+      "rating": 4.6,
+      "soldToday": 9700,
+      "sold7DaysAgo": 9000,
+      "reviewToday": 1280,
+      "review7DaysAgo": 1200,
+      "historicalSold": 45000,
+      "numberOfSimilarProducts": 600,
+      "contentScore": 0.7,
+      "firstSeenDaysAgo": 90
+    },
+    "expected": {
+      "maxScore": 6.5,
+      "labels": ["too_saturated"],
+      "hasGrowthReason": false
+    }
+  },
+  {
+    "inputs": {
+      "name": "San pham chat luong kem",
+      "price": 150000,
+      "rating": 3.2,
+      "soldToday": 200,
+      "sold7DaysAgo": 100,
+      "reviewToday": 80,
+      "review7DaysAgo": 50,
+      "historicalSold": 500,
+      "numberOfSimilarProducts": 20,
+      "contentScore": 0.5,
+      "firstSeenDaysAgo": 14
+    },
+    "expected": {
+      "maxScore": 6.0,
+      "labels": ["bad_quality"],
+      "hasQualityWarning": true
+    }
+  },
+  {
+    "inputs": {
+      "name": "San pham moi len tu 1",
+      "price": 200000,
+      "rating": 4.5,
+      "soldToday": 5,
+      "sold7DaysAgo": 1,
+      "reviewToday": 3,
+      "review7DaysAgo": 1,
+      "historicalSold": 10,
+      "numberOfSimilarProducts": 10,
+      "contentScore": 0.6,
+      "firstSeenDaysAgo": 3
+    },
+    "expected": {
+      "maxScore": 7.5,
+      "comment": "Tiny base — should not outrank product growing from 500 to 980"
+    }
+  }
+]

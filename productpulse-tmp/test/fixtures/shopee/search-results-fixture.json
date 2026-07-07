@@ -1,0 +1,29 @@
+{
+  "platform": "shopee",
+  "keyword": "may massage dau goi",
+  "date": "2026-07-06",
+  "items": [
+    {
+      "rank": 1,
+      "name": "May massage dau goi mini",
+      "url": "https://shopee.vn/product/501/1001",
+      "image_url": "https://example.com/image-1001.jpg",
+      "price": 189000,
+      "discount": 20,
+      "rating": 4.7,
+      "shop_name": "Khoe Moi Ngay",
+      "location": "Ha Noi"
+    },
+    {
+      "rank": 2,
+      "name": "May hut bui mini cam tay",
+      "url": "https://shopee.vn/product/502/1002",
+      "image_url": "https://example.com/image-1002.jpg",
+      "price": 259000,
+      "discount": 10,
+      "rating": 4.6,
+      "shop_name": "Gia Dung Pro",
+      "location": "TP. Ho Chi Minh"
+    }
+  ]
+}
